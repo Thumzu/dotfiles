@@ -1,0 +1,34 @@
+{
+  "respectGitignore": false,
+  "model": "sonnet",
+  "statusLine": {
+    "type": "command",
+    "command": "i=$(cat); d=$(printf '%s' \"$i\" | jq -r '.workspace.current_dir // .cwd // \".\"'); b=$(git -C \"$d\" branch --show-current 2>/dev/null); printf '%s' \"$i\" | jq -r --arg b \"$b\" 'def c($n; $t): \"\\u001b[\\($n)m\\($t)\\u001b[0m\"; def k: (. / 100 | round) as $t | \"\\($t / 10 | floor).\\($t % 10)K\"; def usd: (. * 100 | round) as $x | \"$\\($x / 100 | floor).\\($x % 100 / 10 | floor)\\($x % 10)\"; (.context_window.current_usage // {} | (.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0)) as $u | (.context_window.used_percentage // 0 | round) as $p | (if $p >= 80 then 31 elif $p >= 50 then 33 else 32 end) as $col | [c(35; .model.display_name // \"?\"), c($col; \"\\($u|k) · \\($p)%\"), c(36; .cost.total_cost_usd // 0 | usd), (if $b != \"\" then c(34; \" \" + $b) else empty end)] | join(c(2; \"  │  \"))'"
+  },
+  "enabledPlugins": {
+    "unity@unity-agent-plugin": true
+  },
+  "extraKnownMarketplaces": {
+    "unity-agent-plugin": {
+      "source": {
+        "source": "github",
+        "repo": "Unity-Technologies/unity-agent-plugin"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "pluginConfigs": {},
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "theme": "dark",
+  "voiceEnabled": true
+}
