@@ -3,9 +3,34 @@ onboarding = false
 [keys]
 prefix = "ctrl+t"
 
-# tmux `s` = session list; move settings out of the way
+# Option+Up/Down moves between spaces, as on Omarchy
+previous_workspace = ["prefix+shift+p", "alt+up"]
+next_workspace = ["prefix+shift+n", "alt+down"]
+new_workspace = "prefix+shift+c"
+rename_workspace = "prefix+shift+w"
+close_workspace = "prefix+shift+k"
+
+# Panes, as on Omarchy
+close_pane = ["prefix+x", "alt+esc"]
+last_pane = "prefix+;"
+rename_pane = "prefix+shift+o"
+focus_pane_left = ["prefix+h", "ctrl+alt+left"]
+focus_pane_down = ["prefix+j", "ctrl+alt+down"]
+focus_pane_up = ["prefix+k", "ctrl+alt+up"]
+focus_pane_right = ["prefix+l", "ctrl+alt+right"]
+resize_pane_left = "ctrl+alt+shift+left"
+resize_pane_down = "ctrl+alt+shift+down"
+resize_pane_up = "ctrl+alt+shift+up"
+resize_pane_right = "ctrl+alt+shift+right"
+
+# Reorder tabs
+move_tab_previous = "alt+shift+left"
+move_tab_next = "alt+shift+right"
+
+# tmux `s` = searchable list; move settings out of the way
 settings = "prefix+shift+s"
-workspace_picker = "prefix+s"
+goto = "prefix+s"
+workspace_picker = "prefix+w"
 
 # tmux `d` = detach
 detach = "prefix+d"
@@ -21,5 +46,32 @@ reload_config = "prefix+r"
 resize_mode = "prefix+shift+r"
 
 [theme]
-name = "catppuccin"
+# Follow the terminal's own colours, as on Omarchy
+name = "terminal"
 auto_switch = false
+
+[theme.custom]
+panel_bg = "reset"
+# Colour of the sidebar dividers: matches the Catppuccin Mocha background so
+# they are hidden. Change this if the Ghostty theme changes.
+surface_dim = "#1e1e2e"
+
+[ui]
+accent = "blue"
+pane_gaps = false
+pane_outer_borders = false
+pane_scrollbars = false
+confirm_close = false
+prompt_new_tab_name = false
+mouse_capture = true
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
+window_title = "{hostname}: {workspace}"
+
+# tmux-sessionizer: pick a project, jump to its workspace or create it
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "~/.local/bin/herdr-sessionizer"
+description = "sessionizer"
+width = "60%"
+height = "60%"

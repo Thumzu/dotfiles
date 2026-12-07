@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# tmux-sessionizer for herdr: pick a project directory, then focus the
+# workspace named after it, creating it first if there isn't one.
+# Usage: herdr-sessionizer [directory]
+set -euo pipefail
+
+herdr=${HERDR_BIN_PATH:-herdr}
+dev_dir=${DEV_DIR:-$HOME/dev}
+
+# The herdr popup doesn't read .zshrc, so pick up the theme colors here too
+fzf_theme=$HOME/.local/state/omarchy/current/theme/fzf.conf
+if [[ -r $fzf_theme ]]; then export FZF_DEFAULT_OPTS_FILE=$fzf_theme; fi
+
+# Directories whose children are projects, and directories listed as they are
+find_dirs=("$dev_dir")
+single_dirs=("$dev_dir" "$HOME/uni" "$HOME/.config")
+
+if [[ $# -ge 1 ]]; then
+    selected=$1
+else
+    selected=$(
+        {
+            for dir in "${find_dirs[@]}"; do
+                if [[ -d $dir ]]; then fd . "$dir" --type d --max-depth 1; fi
+            done
+            for dir in "${single_dirs[@]}"; do
+                if [[ -d $dir ]]; then printf '%s\n' "$dir"; fi
+            done
+        } | sed -e 's|/$||' -e "s|^$HOME/||" | fzf --prompt='project> '
+    ) || exit 0
+    [[ $selected == /* ]] || selected=$HOME/$selected
+fi
+
+selected=$(realpath "$selected")
+name=$(basename -- "$selected")
+
+id=$("$herdr" workspace list |
+    jq -r --arg name "$name" 'first(.result.workspaces[] | select(.label == $name) | .workspace_id) // empty')
+
+if [[ -n $id ]]; then
+    "$herdr" workspace focus "$id" >/dev/null
+else
+    "$herdr" workspace create --cwd "$selected" --label "$name" --focus >/dev/null
+fi
