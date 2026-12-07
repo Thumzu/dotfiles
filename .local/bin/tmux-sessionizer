@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+source "$HOME/.config/fzf/theme.sh"
+
 # Add/change any project folders
 FIND_DIRS=(
     ${DEV_DIR}

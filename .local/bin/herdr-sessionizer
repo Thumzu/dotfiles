@@ -9,7 +9,11 @@ dev_dir=${DEV_DIR:-$HOME/dev}
 
 # The herdr popup doesn't read .zshrc, so pick up the theme colors here too
 fzf_theme=$HOME/.local/state/omarchy/current/theme/fzf.conf
-if [[ -r $fzf_theme ]]; then export FZF_DEFAULT_OPTS_FILE=$fzf_theme; fi
+if [[ -r $fzf_theme ]]; then
+    export FZF_DEFAULT_OPTS_FILE=$fzf_theme
+elif [[ -r $HOME/.config/fzf/theme.sh ]]; then
+    source "$HOME/.config/fzf/theme.sh"
+fi
 
 # Directories whose children are projects, and directories listed as they are
 find_dirs=("$dev_dir")
