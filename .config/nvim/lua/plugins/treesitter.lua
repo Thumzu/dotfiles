@@ -31,6 +31,8 @@ return {
 				"go",
 				"json",
 				"yaml",
+				"glsl",
+				"c_sharp"
 			}
 			nvim_treesitter.install(ensure_installed)
 
@@ -58,7 +60,7 @@ return {
 								end
 
 								pcall(vim.treesitter.start, buf, language)
-								vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+								if filetype ~= "cs" then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
 							end)
 						end
 					end
@@ -66,7 +68,7 @@ return {
 					-- Enable language -> TODO: check if redundant and can optimize?
 					if vim.treesitter.language.add(language) then
 						vim.treesitter.start(buf, language)
-						vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+						if filetype ~= "cs" then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
 					end
 				end,
 			})
