@@ -30,5 +30,6 @@
     "mode": "hold"
   },
   "theme": "dark",
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "tui": "fullscreen"
 }
