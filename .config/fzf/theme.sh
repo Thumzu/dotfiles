@@ -1,12 +1,14 @@
 # fzf theme, shared by .zshrc and tmux-sessionizer
 
-# Catppuccin Mocha (bg and gutter -1 let the see-through terminal show, as on Omarchy)
+# Catppuccin Mocha, laid out like the Omarchy fzf.conf.tpl: one accent colour
+# (mauve) for the prompt, pointer, spinner and matches, muted grey for the
+# counter, header and border. bg and gutter -1 let the see-through terminal show.
 export FZF_DEFAULT_OPTS=" \
---color=bg+:#313244,bg:-1,gutter:-1,spinner:#F5E0DC,hl:#F38BA8 \
---color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
---color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
---color=selected-bg:#45475A \
---color=border:#6C7086,label:#CDD6F4"
+--color=dark \
+--color=fg:#CDD6F4,bg:-1,hl:#CBA6F7 \
+--color=fg+:#CDD6F4,bg+:#313244,hl+:#A6E3A1 \
+--color=gutter:-1,border:#6C7086,label:#CDD6F4,header:#6C7086,info:#6C7086 \
+--color=prompt:#CBA6F7,pointer:#CBA6F7,marker:#F9E2AF,spinner:#CBA6F7,query:#CDD6F4"
 
 # # Gruber Darker
 # export FZF_DEFAULT_OPTS=" \
